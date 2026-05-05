@@ -1,0 +1,40 @@
+<mat-card cdkDrag [cdkDragData]="task" class="!shadow-sm hover:!shadow-md transition-shadow cursor-grab active:cursor-grabbing">
+  <mat-card-content class="!p-3">
+    <!-- Title + actions -->
+    <div class="flex items-start justify-between gap-1">
+      <p class="text-sm font-medium text-gray-800 flex-1 leading-snug break-words">{{ task.title }}</p>
+      <div class="flex items-center flex-shrink-0 -mr-2 -mt-1">
+        <button mat-icon-button (click)="edit.emit(task)" title="Editar tarefa" class="!w-7 !h-7">
+          <mat-icon class="text-gray-400 hover:text-blue-500 transition-colors" style="font-size: 17px">edit</mat-icon>
+        </button>
+        <button mat-icon-button (click)="delete.emit(task.id)" title="Excluir tarefa" class="!w-7 !h-7">
+          <mat-icon class="text-gray-400 hover:text-red-500 transition-colors" style="font-size: 17px">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Description -->
+    @if (task.description) {
+      <p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ task.description }}</p>
+    }
+
+    <!-- Footer: priority chip + due date -->
+    <div class="flex items-center justify-between mt-2 gap-2">
+      <span
+        class="text-xs px-2 py-0.5 rounded-full font-medium"
+        [ngClass]="priorityMeta.chipClass"
+      >{{ priorityMeta.label }}</span>
+
+      @if (formattedDueDate) {
+        <span
+          class="text-xs flex items-center gap-0.5"
+          [class.text-red-500]="isDueDatePast"
+          [class.text-gray-400]="!isDueDatePast"
+        >
+          <mat-icon style="font-size: 12px; width: 12px; height: 12px; line-height: 12px">schedule</mat-icon>
+          {{ formattedDueDate }}
+        </span>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>

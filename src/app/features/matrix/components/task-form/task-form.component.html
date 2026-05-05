@@ -1,0 +1,63 @@
+<h2 mat-dialog-title class="!font-semibold">
+  {{ isEdit ? 'Editar Tarefa' : 'Nova Tarefa' }}
+</h2>
+
+<mat-dialog-content class="!pt-3">
+  <form [formGroup]="form" class="flex flex-col gap-4 mt-1">
+
+    <!-- Title -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" placeholder="O que precisa ser feito?" maxlength="120" autocomplete="off">
+      @if (form.controls.title.hasError('required') && form.controls.title.touched) {
+        <mat-error>Título é obrigatório</mat-error>
+      }
+      @if (form.controls.title.hasError('maxlength')) {
+        <mat-error>Máximo 120 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description" rows="2" placeholder="Detalhes adicionais (opcional)"></textarea>
+    </mat-form-field>
+
+    <!-- Quadrant -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Quadrante</mat-label>
+      <mat-select formControlName="quadrant">
+        @for (q of quadrantOptions; track q.id) {
+          <mat-option [value]="q.id">{{ q.label }} — {{ q.description }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Priority + Due Date -->
+    <div class="flex gap-3">
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Prioridade</mat-label>
+        <mat-select formControlName="priority">
+          @for (p of priorities; track p.value) {
+            <mat-option [value]="p.value">{{ p.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Vencimento</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dueDate">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="!px-6 !pb-4 gap-2">
+  <button mat-stroked-button (click)="cancel()">Cancelar</button>
+  <button mat-flat-button (click)="save()" [disabled]="form.invalid">
+    {{ isEdit ? 'Salvar alterações' : 'Criar tarefa' }}
+  </button>
+</mat-dialog-actions>

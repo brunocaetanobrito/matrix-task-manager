@@ -1,0 +1,22 @@
+<div class="flex flex-col h-screen bg-slate-100">
+  <!-- Header -->
+  <mat-toolbar class="!bg-white border-b border-gray-200 !shadow-none">
+    <mat-icon class="mr-2" style="color: #4f46e5">grid_view</mat-icon>
+    <span class="text-lg font-semibold text-gray-900">Matriz de Eisenhower</span>
+    <span class="flex-1"></span>
+    <span class="text-sm text-gray-400 hidden md:block">Priorize com clareza</span>
+  </mat-toolbar>
+
+  <!-- 2×2 Grid -->
+  <div cdkDropListGroup class="grid grid-cols-2 gap-3 p-4 flex-1 overflow-auto">
+    @for (quadrant of quadrants; track quadrant.id) {
+      <app-quadrant
+        [quadrantId]="quadrant.id"
+        [tasks]="taskMap[quadrant.id]()"
+        (addTask)="openAddTask($event)"
+        (editTask)="openEditTask($event)"
+        (taskDropped)="onTaskDropped($event)"
+      />
+    }
+  </div>
+</div>

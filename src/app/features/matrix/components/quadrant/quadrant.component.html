@@ -1,0 +1,51 @@
+<div
+  class="flex flex-col h-full rounded-2xl overflow-hidden border"
+  [ngClass]="[meta.bgClass, meta.borderClass]"
+>
+  <!-- Quadrant Header -->
+  <div class="flex items-center justify-between px-4 py-3 bg-white/70 backdrop-blur-sm border-b" [ngClass]="meta.borderClass">
+    <div class="flex items-center gap-2">
+      <mat-icon [ngClass]="meta.accentClass">{{ meta.icon }}</mat-icon>
+      <div>
+        <h2 class="text-sm font-semibold text-gray-800" [ngClass]="meta.accentClass">{{ meta.label }}</h2>
+        <p class="text-xs text-gray-500">{{ meta.description }}</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1">
+      <span
+        class="text-xs font-semibold w-6 h-6 flex items-center justify-center rounded-full bg-white border"
+        [ngClass]="[meta.accentClass, meta.borderClass]"
+      >{{ tasks.length }}</span>
+      <button
+        mat-icon-button
+        [title]="'Adicionar em ' + meta.label"
+        (click)="addTask.emit(quadrantId)"
+      >
+        <mat-icon [ngClass]="meta.accentClass">add_circle_outline</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Drop Zone -->
+  <div
+    cdkDropList
+    [id]="quadrantId"
+    [cdkDropListData]="tasks"
+    (cdkDropListDropped)="onDrop($event)"
+    class="flex flex-col gap-2 p-3 flex-1 min-h-28 overflow-y-auto"
+  >
+    @for (task of tasks; track task.id) {
+      <app-task-card
+        [task]="task"
+        (edit)="editTask.emit($event)"
+        (delete)="onDeleteTask($event)"
+      />
+    }
+    @empty {
+      <div class="flex flex-col items-center justify-center flex-1 py-6 opacity-30 select-none">
+        <mat-icon class="text-4xl mb-1">inbox</mat-icon>
+        <p class="text-xs text-gray-600">Sem tarefas</p>
+      </div>
+    }
+  </div>
+</div>
